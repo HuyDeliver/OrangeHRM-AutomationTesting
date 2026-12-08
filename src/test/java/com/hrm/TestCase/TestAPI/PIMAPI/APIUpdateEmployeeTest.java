@@ -27,7 +27,7 @@ public class APIUpdateEmployeeTest extends TestBaseAPI {
     private Integer empNumber;
     private String employeeId;
 
-    @Test(description = "OHR61: API_06 - Update employee personal details")
+    @Test(description = "OHR61: PIM API - Cập nhật thông tin cá nhân nhân viên")
     public void updateEmployeeShouldSaveNewName() {
         // Arrange: tạo employee riêng để không sửa employee có sẵn.
         employeeId = "PU" + UUID.randomUUID().toString().substring(0, 8);
@@ -36,7 +36,7 @@ public class APIUpdateEmployeeTest extends TestBaseAPI {
                 "middleName", TestConfig.middleName,
                 "lastName", TestConfig.lastName,
                 "employeeId", employeeId));
-        Log.info("API_06 - Bước 1: POST /api/v2/pim/employees. Body: " + createBody);
+        Log.info("OHR61 - Bước 1: POST /api/v2/pim/employees. Body: " + createBody);
         Response created = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(createBody)
@@ -59,7 +59,7 @@ public class APIUpdateEmployeeTest extends TestBaseAPI {
                 "employeeId", employeeId));
 
         // Act
-        Log.info("API_06 - Bước 2: PUT /api/v2/pim/employees/" + empNumber + "/personal-details");
+        Log.info("OHR61 - Bước 2: PUT /api/v2/pim/employees/" + empNumber + "/personal-details");
         Log.info("Update body: " + updateBody);
         Response response = given()
                 .auth().oauth2(token)
@@ -68,14 +68,14 @@ public class APIUpdateEmployeeTest extends TestBaseAPI {
                 .when().put("/api/v2/pim/employees/{empNumber}/personal-details");
 
         // Assert
-        Log.info("API_06 - Bước 3: Status: " + response.statusCode());
+        Log.info("OHR61 - Bước 3: Status: " + response.statusCode());
         Log.info(response.asPrettyString());
         Assert.assertEquals(response.statusCode(), 200, "Update employee phải trả 200");
         Assert.assertNotNull(response.jsonPath().get("data"), "Update response phải có data");
         Assert.assertEquals(response.jsonPath().getString("data.firstName"), updatedFirstName,
                 "PUT trả sai firstName mới");
 
-        Log.info("API_06 - Bước 4: GET lại để kiểm tra tên mới đã được lưu");
+        Log.info("OHR61 - Bước 4: GET lại để kiểm tra tên mới đã được lưu");
         Response savedEmployee = given()
                 .auth().oauth2(token)
                 .pathParam("empNumber", empNumber).queryParam("model", "default")
@@ -99,7 +99,7 @@ public class APIUpdateEmployeeTest extends TestBaseAPI {
             return;
         }
 
-        Log.info("API_06 - Cleanup: DELETE employee của test, empNumber=" + empNumber);
+        Log.info("OHR61 - Cleanup: DELETE employee của test, empNumber=" + empNumber);
         Response cleanup = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON)

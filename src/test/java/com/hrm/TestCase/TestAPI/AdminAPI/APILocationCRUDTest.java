@@ -27,7 +27,7 @@ public class APILocationCRUDTest extends TestBaseAPI {
     private Integer locationId;
     private String locationName;
 
-    @Test(priority = 1, description = "OHR83: Admin API - Tạo mới Location (POST)")
+    @Test(priority = 1, description = "OHR82: Admin API - Tạo mới Location (POST)")
     public void createLocationAPI() {
         locationName = "API_Branch_" + UUID.randomUUID().toString().substring(0, 6);
         String body = JsonOutput.toJson(Map.of(
@@ -41,7 +41,7 @@ public class APILocationCRUDTest extends TestBaseAPI {
                 "fax", "554466",
                 "note", "Chi nhanh tao tu API Test"));
 
-        Log.info("OHR83 - POST " + ENDPOINT + " | Body: " + body);
+        Log.info("OHR82 - POST " + ENDPOINT + " | Body: " + body);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)
@@ -56,9 +56,9 @@ public class APILocationCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.name"), locationName, "Trả về sai tên Location");
     }
 
-    @Test(priority = 2, dependsOnMethods = "createLocationAPI", description = "OHR84: Admin API - Xem chi tiết Location (GET)")
+    @Test(priority = 2, dependsOnMethods = "createLocationAPI", description = "OHR83: Admin API - Xem chi tiết Location (GET)")
     public void getLocationDetailAPI() {
-        Log.info("OHR84 - GET " + ENDPOINT + "/" + locationId);
+        Log.info("OHR83 - GET " + ENDPOINT + "/" + locationId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", locationId)
@@ -70,7 +70,7 @@ public class APILocationCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.name"), locationName, "Trả về sai tên Location");
     }
 
-    @Test(priority = 3, dependsOnMethods = "createLocationAPI", description = "OHR85: Admin API - Cập nhật thông tin Location (PUT)")
+    @Test(priority = 3, dependsOnMethods = "createLocationAPI", description = "OHR84: Admin API - Cập nhật thông tin Location (PUT)")
     public void updateLocationAPI() {
         String updatedName = locationName + "_HQ";
         String body = JsonOutput.toJson(Map.of(
@@ -84,7 +84,7 @@ public class APILocationCRUDTest extends TestBaseAPI {
                 "fax", "112233",
                 "note", "Da cap nhat qua API"));
 
-        Log.info("OHR85 - PUT " + ENDPOINT + "/" + locationId);
+        Log.info("OHR84 - PUT " + ENDPOINT + "/" + locationId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", locationId)
@@ -98,21 +98,21 @@ public class APILocationCRUDTest extends TestBaseAPI {
         locationName = updatedName;
     }
 
-    @Test(priority = 4, dependsOnMethods = "updateLocationAPI", description = "OHR86: Admin API - Tìm kiếm Location theo tên (GET Filter)")
+    @Test(priority = 4, dependsOnMethods = "updateLocationAPI", description = "OHR85: Admin API - Tìm kiếm Location theo tên (GET Filter)")
     public void filterLocationByNameAPI() {
         Response response = given()
                 .auth().oauth2(token)
                 .queryParam("name", locationName)
                 .when().get(ENDPOINT);
 
-        Log.info("OHR86 - Status: " + response.statusCode());
+        Log.info("OHR85 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 200, "Lọc Location theo tên phải trả về 200");
         List<String> names = response.jsonPath().getList("data.name");
         Assert.assertNotNull(names, "Response thiếu danh sách data");
         Assert.assertTrue(names.contains(locationName), "Không tìm thấy Location vừa tạo trong danh sách lọc");
     }
 
-    @Test(priority = 5, description = "OHR87: Admin API - Từ chối tạo Location thiếu countryCode (422)")
+    @Test(priority = 5, description = "OHR86: Admin API - Từ chối tạo Location thiếu countryCode (422)")
     public void createLocationMissingCountryShouldFail() {
         String body = JsonOutput.toJson(Map.of("name", "Invalid_Location_No_Country"));
 
@@ -121,15 +121,15 @@ public class APILocationCRUDTest extends TestBaseAPI {
                 .contentType(ContentType.JSON).body(body)
                 .when().post(ENDPOINT);
 
-        Log.info("OHR87 - Status: " + response.statusCode());
+        Log.info("OHR86 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 422, "Thiếu countryCode bắt buộc phải trả về 422");
     }
 
-    @Test(priority = 6, dependsOnMethods = "createLocationAPI", description = "OHR88: Admin API - Xóa Location (DELETE)")
+    @Test(priority = 6, dependsOnMethods = "createLocationAPI", description = "OHR87: Admin API - Xóa Location (DELETE)")
     public void deleteLocationAPI() {
         String body = JsonOutput.toJson(Map.of("ids", List.of(locationId)));
 
-        Log.info("OHR88 - DELETE " + ENDPOINT + " | ids=" + locationId);
+        Log.info("OHR87 - DELETE " + ENDPOINT + " | ids=" + locationId);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)

@@ -48,32 +48,32 @@ public class APIEmployeeDetailCRUDTest extends TestBaseAPI {
         Assert.assertNotNull(empNumber, "Setup: Thiếu empNumber");
     }
 
-    @Test(priority = 1, description = "OHR104: PIM API - Lấy thông tin Personal Details của Employee (GET)")
+    @Test(priority = 1, description = "OHR103: PIM API - Lấy thông tin Personal Details của Employee (GET)")
     public void getPersonalDetailsAPI() {
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("empNumber", empNumber)
                 .when().get("/api/v2/pim/employees/{empNumber}/personal-details");
 
-        Log.info("OHR104 - Status: " + response.statusCode());
+        Log.info("OHR103 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 200, "Lấy Personal Details phải trả về 200");
         Assert.assertEquals(response.jsonPath().getInt("data.empNumber"), empNumber.intValue(), "Trả về sai empNumber");
         Assert.assertEquals(response.jsonPath().getString("data.employeeId"), employeeId, "Trả về sai employeeId");
     }
 
-    @Test(priority = 2, description = "OHR105: PIM API - Lấy thông tin Contact Details của Employee (GET)")
+    @Test(priority = 2, description = "OHR104: PIM API - Lấy thông tin Contact Details của Employee (GET)")
     public void getContactDetailsAPI() {
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("empNumber", empNumber)
                 .when().get("/api/v2/pim/employee/{empNumber}/contact-details");
 
-        Log.info("OHR105 - Status: " + response.statusCode());
+        Log.info("OHR104 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 200, "Lấy Contact Details phải trả về 200");
         Assert.assertNotNull(response.jsonPath().get("data"), "Response Contact Details thiếu data");
     }
 
-    @Test(priority = 3, description = "OHR106: PIM API - Cập nhật thông tin Contact Details của Employee (PUT)")
+    @Test(priority = 3, description = "OHR105: PIM API - Cập nhật thông tin Contact Details của Employee (PUT)")
     public void updateContactDetailsAPI() {
         String body = JsonOutput.toJson(Map.of(
                 "street1", TestConfig.street1,
@@ -84,7 +84,7 @@ public class APIEmployeeDetailCRUDTest extends TestBaseAPI {
                 "countryCode", "VN",
                 "mobile", TestConfig.mobilePhone));
 
-        Log.info("OHR106 - PUT /api/v2/pim/employee/" + empNumber + "/contact-details");
+        Log.info("OHR105 - PUT /api/v2/pim/employee/" + empNumber + "/contact-details");
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("empNumber", empNumber)
@@ -99,19 +99,19 @@ public class APIEmployeeDetailCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.mobile"), TestConfig.mobilePhone, "mobile chưa được lưu");
     }
 
-    @Test(priority = 4, description = "OHR107: PIM API - Lấy thông tin Job Details của Employee (GET)")
+    @Test(priority = 4, description = "OHR106: PIM API - Lấy thông tin Job Details của Employee (GET)")
     public void getJobDetailsAPI() {
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("empNumber", empNumber)
                 .when().get("/api/v2/pim/employees/{empNumber}/job-details");
 
-        Log.info("OHR107 - Status: " + response.statusCode());
+        Log.info("OHR106 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 200, "Lấy Job Details phải trả về 200");
         Assert.assertNotNull(response.jsonPath().get("data"), "Response Job Details thiếu data");
     }
 
-    @Test(priority = 5, description = "OHR108: PIM API - Từ chối tạo Employee thiếu lastName bắt buộc (422)")
+    @Test(priority = 5, description = "OHR107: PIM API - Từ chối tạo Employee thiếu lastName bắt buộc (422)")
     public void createEmployeeMissingLastNameShouldFail() {
         String body = JsonOutput.toJson(Map.of(
                 "firstName", TestConfig.firstName,
@@ -122,7 +122,7 @@ public class APIEmployeeDetailCRUDTest extends TestBaseAPI {
                 .contentType(ContentType.JSON).body(body)
                 .when().post(EMPLOYEES_ENDPOINT);
 
-        Log.info("OHR108 - Status: " + response.statusCode());
+        Log.info("OHR107 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 422, "Thiếu lastName bắt buộc phải trả về 422");
     }
 

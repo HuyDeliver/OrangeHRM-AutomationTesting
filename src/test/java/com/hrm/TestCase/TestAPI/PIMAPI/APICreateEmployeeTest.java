@@ -27,7 +27,7 @@ public class APICreateEmployeeTest extends TestBaseAPI {
     private Integer empNumber;
     private String employeeId;
 
-    @Test(description = "OHR60: API_05 - Create employee")
+    @Test(description = "OHR60: PIM API - Tạo mới nhân viên")
     public void createEmployeeShouldSucceed() {
         // Arrange
         employeeId = "PC" + UUID.randomUUID().toString().substring(0, 8);
@@ -36,17 +36,17 @@ public class APICreateEmployeeTest extends TestBaseAPI {
                 "middleName", TestConfig.middleName,
                 "lastName", TestConfig.lastName,
                 "employeeId", employeeId));
-        Log.info("API_05 - Bước 1: Chuẩn bị employee mới. Body: " + body);
+        Log.info("OHR60 - Bước 1: Chuẩn bị employee mới. Body: " + body);
 
         // Act
-        Log.info("API_05 - Bước 2: POST /api/v2/pim/employees");
+        Log.info("OHR60 - Bước 2: POST /api/v2/pim/employees");
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)
                 .when().post("/api/v2/pim/employees");
 
         // Assert
-        Log.info("API_05 - Bước 3: Status: " + response.statusCode());
+        Log.info("OHR60 - Bước 3: Status: " + response.statusCode());
         Log.info(response.asPrettyString());
         // Chỉ giữ ID để cleanup khi response trả đúng mã riêng của test.
         if (employeeId.equals(response.jsonPath().getString("data.employeeId"))) {
@@ -57,7 +57,7 @@ public class APICreateEmployeeTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.employeeId"), employeeId,
                 "POST trả sai employeeId");
 
-        Log.info("API_05 - Bước 4: GET lại employee vừa tạo, empNumber=" + empNumber);
+        Log.info("OHR60 - Bước 4: GET lại employee vừa tạo, empNumber=" + empNumber);
         Response savedEmployee = given()
                 .auth().oauth2(token)
                 .pathParam("empNumber", empNumber).queryParam("model", "default")
@@ -81,7 +81,7 @@ public class APICreateEmployeeTest extends TestBaseAPI {
             return;
         }
 
-        Log.info("API_05 - Cleanup: DELETE employee của test, empNumber=" + empNumber);
+        Log.info("OHR60 - Cleanup: DELETE employee của test, empNumber=" + empNumber);
         Response cleanup = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON)

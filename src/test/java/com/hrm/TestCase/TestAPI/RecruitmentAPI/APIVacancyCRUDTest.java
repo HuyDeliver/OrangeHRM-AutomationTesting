@@ -47,7 +47,7 @@ public class APIVacancyCRUDTest extends TestBaseAPI {
         Assert.assertNotNull(hiringManagerEmpNumber, "Setup: Cần ít nhất 1 Employee làm Hiring Manager");
     }
 
-    @Test(priority = 1, description = "OHR99: Recruitment API - Tạo vị trí tuyển dụng Vacancy mới (POST)")
+    @Test(priority = 1, description = "OHR98: Recruitment API - Tạo vị trí tuyển dụng Vacancy mới (POST)")
     public void createVacancyAPI() {
         vacancyName = "API_Vacancy_" + UUID.randomUUID().toString().substring(0, 6);
         String body = JsonOutput.toJson(Map.of(
@@ -59,7 +59,7 @@ public class APIVacancyCRUDTest extends TestBaseAPI {
                 "status", true,
                 "isPublished", true));
 
-        Log.info("OHR99 - POST " + VACANCIES_ENDPOINT + " | Body: " + body);
+        Log.info("OHR98 - POST " + VACANCIES_ENDPOINT + " | Body: " + body);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)
@@ -74,9 +74,9 @@ public class APIVacancyCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.name"), vacancyName, "Trả về sai tên Vacancy");
     }
 
-    @Test(priority = 2, dependsOnMethods = "createVacancyAPI", description = "OHR100: Recruitment API - Xem chi tiết Vacancy theo ID (GET)")
+    @Test(priority = 2, dependsOnMethods = "createVacancyAPI", description = "OHR99: Recruitment API - Xem chi tiết Vacancy theo ID (GET)")
     public void getVacancyDetailAPI() {
-        Log.info("OHR100 - GET " + VACANCIES_ENDPOINT + "/" + vacancyId);
+        Log.info("OHR99 - GET " + VACANCIES_ENDPOINT + "/" + vacancyId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", vacancyId)
@@ -88,7 +88,7 @@ public class APIVacancyCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.name"), vacancyName, "Trả về sai tên Vacancy");
     }
 
-    @Test(priority = 3, dependsOnMethods = "createVacancyAPI", description = "OHR101: Recruitment API - Cập nhật thông tin Vacancy (PUT)")
+    @Test(priority = 3, dependsOnMethods = "createVacancyAPI", description = "OHR100: Recruitment API - Cập nhật thông tin Vacancy (PUT)")
     public void updateVacancyAPI() {
         String updatedName = vacancyName + "_Senior";
         String body = JsonOutput.toJson(Map.of(
@@ -100,7 +100,7 @@ public class APIVacancyCRUDTest extends TestBaseAPI {
                 "status", false,
                 "isPublished", false));
 
-        Log.info("OHR101 - PUT " + VACANCIES_ENDPOINT + "/" + vacancyId);
+        Log.info("OHR100 - PUT " + VACANCIES_ENDPOINT + "/" + vacancyId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", vacancyId)
@@ -116,7 +116,7 @@ public class APIVacancyCRUDTest extends TestBaseAPI {
         vacancyName = updatedName;
     }
 
-    @Test(priority = 4, description = "OHR102: Recruitment API - Từ chối tạo Vacancy thiếu jobTitleId (422)")
+    @Test(priority = 4, description = "OHR101: Recruitment API - Từ chối tạo Vacancy thiếu jobTitleId (422)")
     public void createVacancyMissingJobTitleShouldFail() {
         String body = JsonOutput.toJson(Map.of(
                 "name", "Invalid_Vacancy_" + UUID.randomUUID().toString().substring(0, 5),
@@ -129,15 +129,15 @@ public class APIVacancyCRUDTest extends TestBaseAPI {
                 .contentType(ContentType.JSON).body(body)
                 .when().post(VACANCIES_ENDPOINT);
 
-        Log.info("OHR102 - Status: " + response.statusCode());
+        Log.info("OHR101 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 422, "Thiếu jobTitleId bắt buộc phải trả về 422");
     }
 
-    @Test(priority = 5, dependsOnMethods = "createVacancyAPI", description = "OHR103: Recruitment API - Xóa Vacancy (DELETE)")
+    @Test(priority = 5, dependsOnMethods = "createVacancyAPI", description = "OHR102: Recruitment API - Xóa Vacancy (DELETE)")
     public void deleteVacancyAPI() {
         String body = JsonOutput.toJson(Map.of("ids", List.of(vacancyId)));
 
-        Log.info("OHR103 - DELETE " + VACANCIES_ENDPOINT + " | ids=" + vacancyId);
+        Log.info("OHR102 - DELETE " + VACANCIES_ENDPOINT + " | ids=" + vacancyId);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)

@@ -29,7 +29,7 @@ public class APICandidateCRUDTest extends TestBaseAPI {
     private String candidateLastName;
     private String candidateEmail;
 
-    @Test(priority = 1, description = "OHR94: Recruitment API - Tạo hồ sơ Candidate mới (POST)")
+    @Test(priority = 1, description = "OHR93: Recruitment API - Tạo hồ sơ Candidate mới (POST)")
     public void createCandidateAPI() {
         candidateLastName = "Cand_" + UUID.randomUUID().toString().substring(0, 6);
         candidateEmail = candidateLastName.toLowerCase() + TestConfig.shortlistEmailDomain;
@@ -41,7 +41,7 @@ public class APICandidateCRUDTest extends TestBaseAPI {
                 "contactNumber", "0987654321",
                 "comment", "Ho so ung vien tao qua REST API"));
 
-        Log.info("OHR94 - POST " + ENDPOINT + " | Body: " + body);
+        Log.info("OHR93 - POST " + ENDPOINT + " | Body: " + body);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)
@@ -57,9 +57,9 @@ public class APICandidateCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.email"), candidateEmail, "Trả về sai email");
     }
 
-    @Test(priority = 2, dependsOnMethods = "createCandidateAPI", description = "OHR95: Recruitment API - Xem chi tiết Candidate theo ID (GET)")
+    @Test(priority = 2, dependsOnMethods = "createCandidateAPI", description = "OHR94: Recruitment API - Xem chi tiết Candidate theo ID (GET)")
     public void getCandidateDetailAPI() {
-        Log.info("OHR95 - GET " + ENDPOINT + "/" + candidateId);
+        Log.info("OHR94 - GET " + ENDPOINT + "/" + candidateId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", candidateId)
@@ -71,7 +71,7 @@ public class APICandidateCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.email"), candidateEmail, "Trả về sai email Candidate");
     }
 
-    @Test(priority = 3, dependsOnMethods = "createCandidateAPI", description = "OHR96: Recruitment API - Cập nhật thông tin Candidate (PUT)")
+    @Test(priority = 3, dependsOnMethods = "createCandidateAPI", description = "OHR95: Recruitment API - Cập nhật thông tin Candidate (PUT)")
     public void updateCandidateAPI() {
         String updatedEmail = "updated_" + candidateEmail;
         String body = JsonOutput.toJson(Map.of(
@@ -82,7 +82,7 @@ public class APICandidateCRUDTest extends TestBaseAPI {
                 "contactNumber", "0912345678",
                 "comment", "Da cap nhat thong tin lien he qua PUT API"));
 
-        Log.info("OHR96 - PUT " + ENDPOINT + "/" + candidateId);
+        Log.info("OHR95 - PUT " + ENDPOINT + "/" + candidateId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", candidateId)
@@ -97,22 +97,22 @@ public class APICandidateCRUDTest extends TestBaseAPI {
         candidateEmail = updatedEmail;
     }
 
-    @Test(priority = 4, description = "OHR97: Recruitment API - Lấy Candidate không tồn tại trả về 404")
+    @Test(priority = 4, description = "OHR96: Recruitment API - Lấy Candidate không tồn tại trả về 404")
     public void getNonExistentCandidateShouldReturn404() {
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", 999999)
                 .when().get(ENDPOINT + "/{id}");
 
-        Log.info("OHR97 - Status: " + response.statusCode());
+        Log.info("OHR96 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 404, "ID Candidate không tồn tại phải trả về 404");
     }
 
-    @Test(priority = 5, dependsOnMethods = "createCandidateAPI", description = "OHR98: Recruitment API - Xóa hồ sơ Candidate (DELETE)")
+    @Test(priority = 5, dependsOnMethods = "createCandidateAPI", description = "OHR97: Recruitment API - Xóa hồ sơ Candidate (DELETE)")
     public void deleteCandidateAPI() {
         String body = JsonOutput.toJson(Map.of("ids", List.of(candidateId)));
 
-        Log.info("OHR98 - DELETE " + ENDPOINT + " | ids=" + candidateId);
+        Log.info("OHR97 - DELETE " + ENDPOINT + " | ids=" + candidateId);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)

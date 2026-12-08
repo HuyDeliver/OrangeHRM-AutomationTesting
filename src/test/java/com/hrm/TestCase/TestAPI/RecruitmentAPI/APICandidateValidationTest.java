@@ -37,7 +37,7 @@ public class APICandidateValidationTest extends TestBaseAPI {
         };
     }
 
-    @Test(dataProvider = "invalidValues", description = "OHR65: REC_VAL_04-05 - Candidate sai định dạng hoặc kiểu dữ liệu phải bị từ chối")
+    @Test(dataProvider = "invalidValues", description = "OHR65: Recruitment API - Candidate sai định dạng hoặc kiểu dữ liệu phải bị từ chối")
     public void invalidFieldValueShouldBeRejected(String testId, String field, Object invalidValue) {
         // Arrange
         currentTestId = testId;

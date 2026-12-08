@@ -42,7 +42,7 @@ public class PIMAPITest extends TestBaseAPI {
                 Log.info("Test employee: empNumber=" + empNumber + ", firstName=" + firstName);
         }
 
-        @Test(description = "OHR56: API_01 - Get employee list")
+        @Test(description = "OHR56: PIM API - Lấy danh sách nhân viên")
         public void getEmployeeList() {
                 // Arrange
                 String model = "default";
@@ -54,7 +54,7 @@ public class PIMAPITest extends TestBaseAPI {
                                 .when().get(EMPLOYEES_ENDPOINT);
 
                 // Assert
-                Log.info("API_01 Status: " + response.statusCode());
+                Log.info("OHR56 Status: " + response.statusCode());
                 Log.info(response.asPrettyString());
                 Assert.assertEquals(response.statusCode(), 200, "Không lấy được employee list");
                 List<?> employees = response.jsonPath().getList("data");
@@ -66,7 +66,7 @@ public class PIMAPITest extends TestBaseAPI {
                                 "meta.total không hợp lệ");
         }
 
-        @Test(description = "OHR57: API_02 - Get employee detail")
+        @Test(description = "OHR57: PIM API - Xem chi tiết nhân viên theo ID")
         public void getEmployeeById() {
                 // Arrange
                 int employeeNumber = empNumber;
@@ -78,7 +78,7 @@ public class PIMAPITest extends TestBaseAPI {
                                 .when().get(EMPLOYEES_ENDPOINT + "/{empNumber}");
 
                 // Assert
-                Log.info("API_02 Request empNumber: " + employeeNumber + ", Status: " + response.statusCode());
+                Log.info("OHR57 Request empNumber: " + employeeNumber + ", Status: " + response.statusCode());
                 Log.info(response.asPrettyString());
                 Assert.assertEquals(response.statusCode(), 200, "Không lấy được employee detail");
                 Assert.assertNotNull(response.jsonPath().get("data"), "Employee detail phải có data");
@@ -87,7 +87,7 @@ public class PIMAPITest extends TestBaseAPI {
                 Assert.assertEquals(response.jsonPath().getString("data.lastName"), lastName, "Trả sai lastName");
         }
 
-        @Test(description = "OHR58: API_03 - Filter employee by name")
+        @Test(description = "OHR58: PIM API - Tìm kiếm và lọc nhân viên theo tên")
         public void searchEmployee() {
                 // Arrange
                 String employeeName = firstName;
@@ -99,7 +99,7 @@ public class PIMAPITest extends TestBaseAPI {
                                 .when().get(EMPLOYEES_ENDPOINT);
 
                 // Assert
-                Log.info("API_03 Request name: " + employeeName + ", Status: " + response.statusCode());
+                Log.info("OHR58 Request name: " + employeeName + ", Status: " + response.statusCode());
                 Log.info(response.asPrettyString());
                 Assert.assertEquals(response.statusCode(), 200, "Không tìm được employee theo name");
                 List<Map<String, Object>> employees = response.jsonPath().getList("data");
@@ -117,7 +117,7 @@ public class PIMAPITest extends TestBaseAPI {
                 }
         }
 
-        @Test(description = "OHR59: API_04 - Get nonexistent employee")
+        @Test(description = "OHR59: PIM API - Yêu cầu thông tin nhân viên với ID không tồn tại")
         public void getInvalidEmployee() {
                 // Arrange: lấy ID lớn nhất, bao gồm cả employee đã nghỉ để tránh chọn nhầm ID
                 // đang tồn tại.
@@ -141,7 +141,7 @@ public class PIMAPITest extends TestBaseAPI {
                                 .when().get(EMPLOYEES_ENDPOINT + "/{empNumber}");
 
                 // Assert
-                Log.info("API_04 Largest ID: " + largestEmpNumber + ", Request empNumber: " + missingEmpNumber
+                Log.info("OHR59 Largest ID: " + largestEmpNumber + ", Request empNumber: " + missingEmpNumber
                                 + ", Status: " + response.statusCode());
                 Log.info(response.asPrettyString());
                 Assert.assertTrue(response.statusCode() == 404 || response.statusCode() == 422,

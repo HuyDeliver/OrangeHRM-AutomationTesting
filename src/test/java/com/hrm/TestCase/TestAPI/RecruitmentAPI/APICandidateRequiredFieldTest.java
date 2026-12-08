@@ -38,7 +38,7 @@ public class APICandidateRequiredFieldTest extends TestBaseAPI {
         };
     }
 
-    @Test(dataProvider = "missingFields", description = "OHR64: REC_VAL_01-03 - Candidate thiếu trường bắt buộc phải bị từ chối")
+    @Test(dataProvider = "missingFields", description = "OHR64: Recruitment API - Từ chối tạo ứng viên khi thiếu trường bắt buộc")
     public void missingRequiredFieldShouldBeRejected(String testId, String missingField) {
         // Arrange
         currentTestId = testId;
@@ -78,13 +78,13 @@ public class APICandidateRequiredFieldTest extends TestBaseAPI {
         Log.info(testId + " - PASS: API đã từ chối request và báo đúng field thiếu");
     }
 
-    @Test(description = "OHR76: Recruitment API - Lấy danh sách Candidates và Vacancies")
+    @Test(description = "OHR75: Recruitment API - Lấy danh sách Candidates và Vacancies")
     public void getRecruitmentListsAPI() {
         Response candidates = given()
                 .auth().oauth2(token)
                 .when()
                 .get("/api/v2/recruitment/candidates");
-        Log.info("OHR76 Candidates Status: " + candidates.statusCode());
+        Log.info("OHR75 Candidates Status: " + candidates.statusCode());
         Log.info(candidates.asPrettyString());
         Assert.assertEquals(candidates.statusCode(), 200, "Không lấy được danh sách Candidates qua API");
         Assert.assertNotNull(candidates.jsonPath().getList("data"), "Response thiếu danh sách Candidates");
@@ -93,7 +93,7 @@ public class APICandidateRequiredFieldTest extends TestBaseAPI {
                 .auth().oauth2(token)
                 .when()
                 .get("/api/v2/recruitment/vacancies");
-        Log.info("OHR76 Vacancies Status: " + vacancies.statusCode());
+        Log.info("OHR75 Vacancies Status: " + vacancies.statusCode());
         Log.info(vacancies.asPrettyString());
         Assert.assertEquals(vacancies.statusCode(), 200, "Không lấy được danh sách Vacancies qua API");
         Assert.assertNotNull(vacancies.jsonPath().getList("data"), "Response thiếu danh sách Vacancies");

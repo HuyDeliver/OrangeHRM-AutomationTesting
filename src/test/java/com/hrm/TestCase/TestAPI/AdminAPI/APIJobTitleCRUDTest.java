@@ -27,7 +27,7 @@ public class APIJobTitleCRUDTest extends TestBaseAPI {
     private Integer jobTitleId;
     private String jobTitleName;
 
-    @Test(priority = 1, description = "OHR77: Admin API - Tạo mới Job Title (POST)")
+    @Test(priority = 1, description = "OHR76: Admin API - Tạo mới Job Title (POST)")
     public void createJobTitleAPI() {
         jobTitleName = "API_Job_" + UUID.randomUUID().toString().substring(0, 6);
         String body = JsonOutput.toJson(Map.of(
@@ -35,7 +35,7 @@ public class APIJobTitleCRUDTest extends TestBaseAPI {
                 "description", "Mo ta cong viec tao tu API Test",
                 "note", "Ghi chu API Test"));
 
-        Log.info("OHR77 - POST " + ENDPOINT + " | Body: " + body);
+        Log.info("OHR76 - POST " + ENDPOINT + " | Body: " + body);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)
@@ -50,9 +50,9 @@ public class APIJobTitleCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.title"), jobTitleName, "Trả về sai tên Job Title");
     }
 
-    @Test(priority = 2, dependsOnMethods = "createJobTitleAPI", description = "OHR78: Admin API - Xem chi tiết Job Title (GET)")
+    @Test(priority = 2, dependsOnMethods = "createJobTitleAPI", description = "OHR77: Admin API - Xem chi tiết Job Title (GET)")
     public void getJobTitleDetailAPI() {
-        Log.info("OHR78 - GET " + ENDPOINT + "/" + jobTitleId);
+        Log.info("OHR77 - GET " + ENDPOINT + "/" + jobTitleId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", jobTitleId)
@@ -66,7 +66,7 @@ public class APIJobTitleCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.title"), jobTitleName, "Trả về sai tên Job Title");
     }
 
-    @Test(priority = 3, dependsOnMethods = "createJobTitleAPI", description = "OHR79: Admin API - Cập nhật Job Title (PUT)")
+    @Test(priority = 3, dependsOnMethods = "createJobTitleAPI", description = "OHR78: Admin API - Cập nhật Job Title (PUT)")
     public void updateJobTitleAPI() {
         String updatedTitle = jobTitleName + "_Updated";
         String body = JsonOutput.toJson(Map.of(
@@ -74,7 +74,7 @@ public class APIJobTitleCRUDTest extends TestBaseAPI {
                 "description", "Mo ta da cap nhat qua PUT API",
                 "note", "Ghi chu cap nhat"));
 
-        Log.info("OHR79 - PUT " + ENDPOINT + "/" + jobTitleId);
+        Log.info("OHR78 - PUT " + ENDPOINT + "/" + jobTitleId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", jobTitleId)
@@ -89,11 +89,11 @@ public class APIJobTitleCRUDTest extends TestBaseAPI {
         jobTitleName = updatedTitle;
     }
 
-    @Test(priority = 4, description = "OHR80: Admin API - Từ chối tạo Job Title thiếu trường bắt buộc (422)")
+    @Test(priority = 4, description = "OHR79: Admin API - Từ chối tạo Job Title thiếu trường bắt buộc (422)")
     public void createJobTitleMissingTitleShouldFail() {
         String body = JsonOutput.toJson(Map.of("description", "Thieu truong title bat buoc"));
 
-        Log.info("OHR80 - POST thiếu title");
+        Log.info("OHR79 - POST thiếu title");
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)
@@ -103,22 +103,22 @@ public class APIJobTitleCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.statusCode(), 422, "Thiếu title bắt buộc phải trả về 422");
     }
 
-    @Test(priority = 5, description = "OHR81: Admin API - Lấy Job Title không tồn tại trả về 404")
+    @Test(priority = 5, description = "OHR80: Admin API - Lấy Job Title không tồn tại trả về 404")
     public void getNonExistentJobTitleShouldReturn404() {
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", 999999)
                 .when().get(ENDPOINT + "/{id}");
 
-        Log.info("OHR81 - Status: " + response.statusCode());
+        Log.info("OHR80 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 404, "ID không tồn tại phải trả về 404");
     }
 
-    @Test(priority = 6, dependsOnMethods = "createJobTitleAPI", description = "OHR82: Admin API - Xóa Job Title (DELETE)")
+    @Test(priority = 6, dependsOnMethods = "createJobTitleAPI", description = "OHR81: Admin API - Xóa Job Title (DELETE)")
     public void deleteJobTitleAPI() {
         String body = JsonOutput.toJson(Map.of("ids", List.of(jobTitleId)));
 
-        Log.info("OHR82 - DELETE " + ENDPOINT + " | ids=" + jobTitleId);
+        Log.info("OHR81 - DELETE " + ENDPOINT + " | ids=" + jobTitleId);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)

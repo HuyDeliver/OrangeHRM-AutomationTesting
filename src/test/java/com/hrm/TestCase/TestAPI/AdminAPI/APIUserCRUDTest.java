@@ -50,7 +50,7 @@ public class APIUserCRUDTest extends TestBaseAPI {
         Assert.assertNotNull(tempEmpNumber, "Setup: Thiếu empNumber");
     }
 
-    @Test(priority = 1, description = "OHR89: Admin API - Tạo mới User (POST)")
+    @Test(priority = 1, description = "OHR88: Admin API - Tạo mới User (POST)")
     public void createUserAPI() {
         testUsername = "api_user_" + UUID.randomUUID().toString().substring(0, 6);
         String body = JsonOutput.toJson(Map.of(
@@ -60,7 +60,7 @@ public class APIUserCRUDTest extends TestBaseAPI {
                 "userRoleId", 2,
                 "empNumber", tempEmpNumber));
 
-        Log.info("OHR89 - POST " + USERS_ENDPOINT + " | username=" + testUsername);
+        Log.info("OHR88 - POST " + USERS_ENDPOINT + " | username=" + testUsername);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)
@@ -75,9 +75,9 @@ public class APIUserCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.userName"), testUsername, "Trả về sai userName");
     }
 
-    @Test(priority = 2, dependsOnMethods = "createUserAPI", description = "OHR90: Admin API - Xem chi tiết User theo ID (GET)")
+    @Test(priority = 2, dependsOnMethods = "createUserAPI", description = "OHR89: Admin API - Xem chi tiết User theo ID (GET)")
     public void getUserDetailAPI() {
-        Log.info("OHR90 - GET " + USERS_ENDPOINT + "/" + createdUserId);
+        Log.info("OHR89 - GET " + USERS_ENDPOINT + "/" + createdUserId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", createdUserId)
@@ -89,7 +89,7 @@ public class APIUserCRUDTest extends TestBaseAPI {
         Assert.assertEquals(response.jsonPath().getString("data.userName"), testUsername, "Trả về sai userName");
     }
 
-    @Test(priority = 3, dependsOnMethods = "createUserAPI", description = "OHR91: Admin API - Cập nhật thông tin User (PUT)")
+    @Test(priority = 3, dependsOnMethods = "createUserAPI", description = "OHR90: Admin API - Cập nhật thông tin User (PUT)")
     public void updateUserAPI() {
         String updatedUsername = testUsername + "_ed";
         String body = JsonOutput.toJson(Map.of(
@@ -100,7 +100,7 @@ public class APIUserCRUDTest extends TestBaseAPI {
                 "empNumber", tempEmpNumber,
                 "changePassword", true));
 
-        Log.info("OHR91 - PUT " + USERS_ENDPOINT + "/" + createdUserId);
+        Log.info("OHR90 - PUT " + USERS_ENDPOINT + "/" + createdUserId);
         Response response = given()
                 .auth().oauth2(token)
                 .pathParam("id", createdUserId)
@@ -116,7 +116,7 @@ public class APIUserCRUDTest extends TestBaseAPI {
         testUsername = updatedUsername;
     }
 
-    @Test(priority = 4, description = "OHR92: Admin API - Từ chối tạo User khi thiếu password (422)")
+    @Test(priority = 4, description = "OHR91: Admin API - Từ chối tạo User khi thiếu password (422)")
     public void createUserMissingPasswordShouldFail() {
         String body = JsonOutput.toJson(Map.of(
                 "username", "invalid_user_" + UUID.randomUUID().toString().substring(0, 5),
@@ -129,15 +129,15 @@ public class APIUserCRUDTest extends TestBaseAPI {
                 .contentType(ContentType.JSON).body(body)
                 .when().post(USERS_ENDPOINT);
 
-        Log.info("OHR92 - Status: " + response.statusCode());
+        Log.info("OHR91 - Status: " + response.statusCode());
         Assert.assertEquals(response.statusCode(), 422, "Thiếu password bắt buộc phải trả về 422");
     }
 
-    @Test(priority = 5, dependsOnMethods = "createUserAPI", description = "OHR93: Admin API - Xóa User (DELETE)")
+    @Test(priority = 5, dependsOnMethods = "createUserAPI", description = "OHR92: Admin API - Xóa User (DELETE)")
     public void deleteUserAPI() {
         String body = JsonOutput.toJson(Map.of("ids", List.of(createdUserId)));
 
-        Log.info("OHR93 - DELETE " + USERS_ENDPOINT + " | ids=" + createdUserId);
+        Log.info("OHR92 - DELETE " + USERS_ENDPOINT + " | ids=" + createdUserId);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(body)

@@ -15,7 +15,8 @@ public class waitUtils {
         Duration original = driver.manage().timeouts().getImplicitWaitTimeout();
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         try {
-            wait.until(ExpectedConditions.numberOfElementsToBe(By.cssSelector(".oxd-loading-spinner, .oxd-form-loader"), 0));
+            wait.until(ExpectedConditions.numberOfElementsToBe(By.cssSelector(".oxd-loading-spinner, .oxd-form-loader"),
+                    0));
         } finally {
             driver.manage().timeouts().implicitlyWait(original);
         }

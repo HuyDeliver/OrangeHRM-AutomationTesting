@@ -27,7 +27,7 @@ public class APIDeleteEmployeeTest extends TestBaseAPI {
     private Integer empNumber;
     private String employeeId;
 
-    @Test(description = "OHR62: API_07 - Delete employee")
+    @Test(description = "OHR62: PIM API - Xóa nhân viên")
     public void deleteEmployeeShouldRemoveItFromList() {
         // Arrange: chỉ xóa employee do chính testcase này tạo.
         employeeId = "PD" + UUID.randomUUID().toString().substring(0, 8);
@@ -36,7 +36,7 @@ public class APIDeleteEmployeeTest extends TestBaseAPI {
                 "middleName", TestConfig.middleName,
                 "lastName", TestConfig.lastName,
                 "employeeId", employeeId));
-        Log.info("API_07 - Bước 1: POST /api/v2/pim/employees. Body: " + createBody);
+        Log.info("OHR62 - Bước 1: POST /api/v2/pim/employees. Body: " + createBody);
         Response created = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(createBody)
@@ -53,19 +53,19 @@ public class APIDeleteEmployeeTest extends TestBaseAPI {
 
         // Act
         String deleteBody = JsonOutput.toJson(Map.of("ids", List.of(empNumber)));
-        Log.info("API_07 - Bước 2: DELETE /api/v2/pim/employees. Body: " + deleteBody);
+        Log.info("OHR62 - Bước 2: DELETE /api/v2/pim/employees. Body: " + deleteBody);
         Response response = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON).body(deleteBody)
                 .when().delete("/api/v2/pim/employees");
 
         // Assert
-        Log.info("API_07 - Bước 3: Status: " + response.statusCode());
+        Log.info("OHR62 - Bước 3: Status: " + response.statusCode());
         Log.info(response.asPrettyString());
         Assert.assertEquals(response.statusCode(), 200, "Delete employee phải trả 200");
 
         // Tìm theo mã riêng, tránh GET detail ID đã xóa trả 422 ở bản local.
-        Log.info("API_07 - Bước 4: GET list với employeeId=" + employeeId);
+        Log.info("OHR62 - Bước 4: GET list với employeeId=" + employeeId);
         Response remaining = given()
                 .auth().oauth2(token)
                 .queryParam("employeeId", employeeId).queryParam("model", "default")
@@ -85,7 +85,7 @@ public class APIDeleteEmployeeTest extends TestBaseAPI {
             return;
         }
 
-        Log.info("API_07 - Cleanup dự phòng: kiểm tra employeeId=" + employeeId);
+        Log.info("OHR62 - Cleanup dự phòng: kiểm tra employeeId=" + employeeId);
         Response remaining = given()
                 .auth().oauth2(token)
                 .queryParam("employeeId", employeeId).queryParam("model", "default")
@@ -99,7 +99,7 @@ public class APIDeleteEmployeeTest extends TestBaseAPI {
             return;
         }
 
-        Log.info("API_07 - Cleanup: DELETE employee của test, empNumber=" + empNumber);
+        Log.info("OHR62 - Cleanup: DELETE employee của test, empNumber=" + empNumber);
         Response cleanup = given()
                 .auth().oauth2(token)
                 .contentType(ContentType.JSON)
