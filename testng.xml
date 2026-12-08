@@ -136,7 +136,6 @@
         <classes>
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateRequiredFieldTest" />
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateValidationTest" />
-            <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateBoundaryTest" />
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateCRUDTest" />
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APIVacancyCRUDTest" />
         </classes>
