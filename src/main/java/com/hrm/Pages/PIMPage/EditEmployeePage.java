@@ -64,11 +64,14 @@ public class EditEmployeePage {
 
     public void saveInfo(String name) {
         componentLocator.buttonSave(driver);
-        componentLocator.takeScreenshotResult(driver, name);
     }
 
     public boolean isEditSuccess(String toast) {
-        return componentLocator.checkToasstSuccess(driver, toast);
+        boolean ok = componentLocator.checkToasstSuccess(driver, toast);
+        if (ok) {
+            componentLocator.takeScreenshotResult(driver, toast);
+        }
+        return ok;
     }
 
     public void addSalary(String title) {
@@ -155,7 +158,8 @@ public class EditEmployeePage {
         }
     }
 
-    public boolean hasJobDetails(String joined, String title, String category, String unit, String location, String status) {
+    public boolean hasJobDetails(String joined, String title, String category, String unit, String location,
+            String status) {
         new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.attributeToBe(
                 By.xpath("//label[normalize-space()='Joined Date']/following::input[1]"), "value", joined));
         return selectValue("Job Title").equals(title) && selectValue("Job Category").equals(category)
@@ -171,7 +175,8 @@ public class EditEmployeePage {
 
     public boolean hasSalary(String name, String amount, String currency, String frequency) {
         waitUtils.waitForTable(driver);
-        // Amount nằm sau checkbox và Salary Component (đã đối chiếu source EmployeeSalary.vue).
+        // Amount nằm sau checkbox và Salary Component (đã đối chiếu source
+        // EmployeeSalary.vue).
         for (WebElement row : driver.findElements(By.cssSelector(".oxd-table-card"))) {
             var cells = row.findElements(By.cssSelector(".oxd-table-cell"));
             if (cells.size() > 4 && cells.get(1).getText().trim().equals(name)) {
@@ -212,6 +217,7 @@ public class EditEmployeePage {
 
     public String getTerminationReason() {
         return driver.findElement(By.xpath("//label[normalize-space()='Termination Reason']/following::div[contains(@class,'oxd-select-text-input')][1]"))
+
                 .getText();
     }
 
