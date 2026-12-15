@@ -17,9 +17,10 @@ import io.qameta.allure.Feature;
 public class DeleteVacancyFunctionality extends TestBase {
     @Epic("Recruitment")
     @Feature("Vacancies")
-    @Test(priority = 2, dependsOnGroups = "recruitment-vacancy", description = "OHR28: Delete vacancy")
+    @Test(priority = 2, description = "OHR28: Delete vacancy")
     public void deleteVancancies() {
         TestUtil.recruitmentUtil();
+        TestUtil.ensureVacancy();
         CandidatesPage candidatesPage = new CandidatesPage(driver);
         Assert.assertTrue(candidatesPage.isCandidatePageVisisble("Candidates"), "Không vào được trang candidates");
         VacanciesPage vacanciesPage = candidatesPage.goToVacanciesPage("Vacancies", "");

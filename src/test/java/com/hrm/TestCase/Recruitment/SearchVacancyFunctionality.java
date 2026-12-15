@@ -20,11 +20,12 @@ import io.qameta.allure.Feature;
 public class SearchVacancyFunctionality extends TestBase {
     @Epic("Recruitment")
     @Feature("Vacancies")
-    @Test(priority = 1, dependsOnGroups = "recruitment-vacancy", description = "OHR27: Search vacancy using data-driven", dataProvider = "searchingVacancy")
+    @Test(priority = 1, description = "OHR27: Search vacancy using data-driven", dataProvider = "searchingVacancy")
     public void searchVacancy(String job, String vacancy, String manager, String status, String expectedFound) {
         Assert.assertTrue("true".equalsIgnoreCase(expectedFound) || "false".equalsIgnoreCase(expectedFound),
                 "Excel: expectedFound phải là true hoặc false");
         TestUtil.recruitmentUtil();
+        TestUtil.ensureVacancy();
         CandidatesPage candidatesPage = new CandidatesPage(driver);
         Assert.assertTrue(candidatesPage.isCandidatePageVisisble("Candidates"), "Không vào được trang candidates");
         VacanciesPage vacanciesPage = candidatesPage.goToVacanciesPage("Vacancies", "");

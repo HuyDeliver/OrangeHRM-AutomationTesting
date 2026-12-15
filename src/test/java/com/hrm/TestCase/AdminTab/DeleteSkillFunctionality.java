@@ -16,9 +16,10 @@ import io.qameta.allure.Feature;
 public class DeleteSkillFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý qualification")
-    @Test(priority = 3, description = "OHR18: Delete Skill", dependsOnGroups = { "add-skill" })
+    @Test(priority = 3, description = "OHR18: Delete Skill")
     public void editSkillSuccess() {
         TestUtil.qualificationUtil();
+        TestUtil.ensureSkill();
         SkillPage skillPage = new SkillPage(driver);
         Assert.assertTrue(skillPage.isSkillTitleVisible(), "Không vào được trang Skill");
         skillPage.deleteSkill(TestDataShare.SKILL);

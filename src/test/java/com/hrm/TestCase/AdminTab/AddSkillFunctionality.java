@@ -18,7 +18,7 @@ public class AddSkillFunctionality extends TestBase {
 
     @Epic("Module AdminTab")
     @Feature("Quản lý qualification")
-    @Test(description = "OHR16: Add Skill", groups = { "add-skill" })
+    @Test(description = "OHR16: Add Skill")
     public void addSkillSuccess() {
         TestUtil.qualificationUtil();
         SkillPage skillPage = new SkillPage(driver);
@@ -27,6 +27,7 @@ public class AddSkillFunctionality extends TestBase {
         Assert.assertTrue(addSkillPage.isAddSkillPageVisible(), "Không vào được trang Skill");
         addSkillPage.addSkillFunction(TestDataShare.SKILL, "JavaCore, OOP, Selenium, TestNg");
         Assert.assertTrue(addSkillPage.isAddSkillSuccess(), "Add skill không thành công");
+        TestDataShare.markCreated("skill");
         Assert.assertEquals(skillPage.countSkills(TestDataShare.SKILL), 1, "Không thấy Skill vừa tạo");
         componentLocator.takeScreenshotTable(driver, "Add skill success");
         Log.info("Add skill thành công");

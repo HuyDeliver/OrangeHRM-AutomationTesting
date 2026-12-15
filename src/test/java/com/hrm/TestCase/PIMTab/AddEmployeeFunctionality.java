@@ -18,7 +18,7 @@ import io.qameta.allure.Feature;
 public class AddEmployeeFunctionality extends TestBase {
     @Epic("PIM tab")
     @Feature("Quản lý employee")
-    @Test(description = "OHR19: Add new employee", groups = "pim-employee")
+    @Test(description = "OHR19: Add new employee")
     public void addNewEmployee() {
         TestUtil.employeeUtil();
         EmployeeListPage employeeListPage = new EmployeeListPage(driver);
@@ -33,6 +33,7 @@ public class AddEmployeeFunctionality extends TestBase {
                 TestDataShare.USER_PASSWORD);
 
         Assert.assertTrue(addEmployeePage.isCreateNewEmployeeSuccess(), "Add new employee not success");
+        TestDataShare.markCreated("employee");
         Assert.assertTrue(new EditEmployeePage(driver).hasEmployeeIdentity(TestDataShare.IDEMPLOYEE,
                 TestConfig.firstName, TestDataShare.LASTNAME), "Employee đã lưu sai ID/họ tên");
         componentLocator.takeScreenshotResult(driver, "Add new employee");

@@ -19,11 +19,11 @@ import io.qameta.allure.Feature;
 public class SearchUserWithInvalidData extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý User")
-    @Test(priority = 1, dataProvider = "searchingUserInvalidData", description = "OHR5: searching user with invalid data from excel", dependsOnGroups = {
-            "add-user" })
+    @Test(priority = 1, dataProvider = "searchingUserInvalidData", description = "OHR5: searching user with invalid data from excel")
     public void searchUserUsingDataDriven(String userName, String role, String employee, String status) {
         Log.info("Bắt đầu test searching");
         TestUtil.userUtil();
+        TestUtil.ensureUser();
         UserManagePage userManagePage = new UserManagePage(driver);
         Assert.assertTrue(userManagePage.isUsserMangeTitleVisible(), "Không vào được trang Admin");
         userManagePage.searchSystemUser(userName, role, employee, status);

@@ -19,7 +19,7 @@ import io.qameta.allure.Feature;
 public class AddVacancyFunctionality extends TestBase {
     @Epic("Recruitment")
     @Feature("Vacancies")
-    @Test(groups = "recruitment-vacancy", description = "OHR26: Add new vacancy")
+    @Test(description = "OHR26: Add new vacancy")
     public void addVacancy() {
         TestUtil.recruitmentUtil();
         CandidatesPage candidatesPage = new CandidatesPage(driver);
@@ -34,6 +34,7 @@ public class AddVacancyFunctionality extends TestBase {
         addVancanciesPage.clickSave();
         addVancanciesPage.addAttachment(TestConfig.jobSpecification, "Nothing", "Attachments");
         Assert.assertTrue(addVancanciesPage.isAddvancanciesSuccess(), "Add không thành công");
+        TestDataShare.markCreated("vacancy");
         vacanciesPage = candidatesPage.goToVacanciesPage("Vacancies", "");
         vacanciesPage.searchVacancy(TestConfig.jobTitleName, TestDataShare.VACANCY_NAME, TestConfig.hiringManager, "Active");
         vacanciesPage.clickSearch();

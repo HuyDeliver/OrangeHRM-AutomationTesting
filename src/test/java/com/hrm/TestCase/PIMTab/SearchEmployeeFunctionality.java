@@ -20,8 +20,7 @@ import io.qameta.allure.Feature;
 public class SearchEmployeeFunctionality extends TestBase {
     @Epic("PIM tab")
     @Feature("Quản lý employee")
-    @Test(priority = 2, description = "OHR23: search employee using data-driven", dataProvider = "searchingEmployee",
-            dependsOnGroups = {"pim-job", "pim-supervisor"})
+    @Test(priority = 2, description = "OHR23: search employee using data-driven", dataProvider = "searchingEmployee")
     public void searchEmployee(String name, String id, String status,
             String include, String supervisor,
             String jobTitle, String subUnit, String expectedFound) {
@@ -30,6 +29,7 @@ public class SearchEmployeeFunctionality extends TestBase {
                 "Excel: expectedFound phải là true hoặc false");
 
         TestUtil.employeeUtil();
+        TestUtil.ensureEmployeeJobAndSupervisor();
         EmployeeListPage employeeListPage = new EmployeeListPage(driver);
         Assert.assertTrue(employeeListPage.isEmployeeListVisible(), "Không vào được employee list");
 

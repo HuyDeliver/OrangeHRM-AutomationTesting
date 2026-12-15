@@ -18,9 +18,10 @@ import io.qameta.allure.Feature;
 public class EditSupervisorFunctionality extends TestBase {
         @Epic("PIM tab")
         @Feature("Quản lý employee")
-        @Test(priority = 1, description = "OHR22: Assign supervisor to employee", dependsOnGroups = "pim-employee", groups = "pim-supervisor")
+        @Test(priority = 1, description = "OHR22: Assign supervisor to employee")
         public void editEmployeeSupervisor() {
                 TestUtil.employeeUtil();
+                TestUtil.ensureEmployee();
                 EmployeeListPage employeeListPage = new EmployeeListPage(driver);
                 Assert.assertTrue(employeeListPage.isEmployeeListVisible(), "Không vào được trang employeeList");
                 Assert.assertEquals(employeeListPage.searchByEmployeeIdAndCount(TestDataShare.IDEMPLOYEE), 1, "Không tìm được employee của lượt chạy");
@@ -36,6 +37,7 @@ public class EditSupervisorFunctionality extends TestBase {
 
                 Assert.assertTrue(editEmployeePage.isEditSuccess("Fill Supervisor"),
                                 "Nhập Supervisor không thành công");
+                TestDataShare.markCreated("pim-supervisor");
                 driver.navigate().refresh();
                 Assert.assertTrue(editEmployeePage.hasSupervisor(TestConfig.nameSupervisor, TestConfig.reportMethod),
                                 "Supervisor hoặc Reporting Method chưa được lưu đúng");

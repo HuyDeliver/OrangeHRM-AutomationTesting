@@ -18,12 +18,12 @@ import io.qameta.allure.Feature;
 public class SearchLocationFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý location")
-    @Test(priority = 1, dataProvider = "searchingLocation", description = "OHR15: Search location with City", dependsOnGroups = {
-            "Location-test" })
+    @Test(priority = 1, dataProvider = "searchingLocation", description = "OHR15: Search location with City")
     public void searchLocationWithCity(String name, String city, String country, String expectedFound) {
         Assert.assertTrue("true".equalsIgnoreCase(expectedFound) || "false".equalsIgnoreCase(expectedFound),
                 "Excel: expectedFound phải là true hoặc false");
         TestUtil.organizeUtil();
+        TestUtil.ensureLocation();
         LocationPage locationPage = new LocationPage(driver);
         Assert.assertTrue(locationPage.isTitleLocationVisible(), "Không vào được trang Location");
         locationPage.searchLocation(name, city, country);

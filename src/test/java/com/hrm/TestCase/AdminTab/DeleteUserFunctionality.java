@@ -16,10 +16,11 @@ import io.qameta.allure.Feature;
 public class DeleteUserFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý User")
-    @Test(priority = 3, description = "OHR8: Delete user", dependsOnGroups = { "add-user" })
+    @Test(priority = 3, description = "OHR8: Delete user")
     public void deleteUserSuccess() {
         Log.info("Bắt đầu test delete");
         TestUtil.userUtil();
+        TestUtil.ensureUser();
         UserManagePage userManagePage = new UserManagePage(driver);
         Assert.assertTrue(userManagePage.isUsserMangeTitleVisible(), "Không vào được trang Admin");
         Assert.assertEquals(userManagePage.searchByUsernameAndCount(TestDataShare.USERNAME), 1,

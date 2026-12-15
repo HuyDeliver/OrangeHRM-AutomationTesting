@@ -17,10 +17,10 @@ import io.qameta.allure.Feature;
 public class SearchUserWithValidData extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý User")
-    @Test(priority = 1, description = "OHR4: Search user with valid data", dependsOnGroups = {
-            "add-user" })
+    @Test(priority = 1, description = "OHR4: Search user with valid data")
     public void searchUserUsingDataDriven() {
         TestUtil.userUtil();
+        TestUtil.ensureUser();
 
         UserManagePage userManagePage = new UserManagePage(driver);
         Assert.assertTrue(userManagePage.isUsserMangeTitleVisible(), "Không vào được trang Admin");

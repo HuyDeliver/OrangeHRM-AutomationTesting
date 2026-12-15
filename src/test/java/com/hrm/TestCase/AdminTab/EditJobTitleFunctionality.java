@@ -17,9 +17,10 @@ import io.qameta.allure.Feature;
 public class EditJobTitleFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý Job Title")
-    @Test(priority = 2, description = "OHR10: Edit Job title", dependsOnGroups = { "job-test" })
+    @Test(priority = 2, description = "OHR10: Edit Job title")
     public void editJobTileSuccess() {
         TestUtil.jobUtil();
+        TestUtil.ensureJobTitle();
         JobTitlePage jobTitlePage = new JobTitlePage(driver);
         Assert.assertTrue(jobTitlePage.isJobtitleVisible(), "Không vào được job title");
 

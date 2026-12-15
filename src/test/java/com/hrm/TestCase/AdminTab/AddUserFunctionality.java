@@ -19,7 +19,7 @@ public class AddUserFunctionality extends TestBase {
 
     @Epic("Module AdminTab")
     @Feature("Quản lý User")
-    @Test(description = "OHR6: Add user with Valid Data", groups = { "add-user" })
+    @Test(description = "OHR6: Add user with Valid Data")
     public void addUserFunctionality() {
         TestUtil.userUtil();
         UserManagePage userManagePage = new UserManagePage(driver);
@@ -30,6 +30,7 @@ public class AddUserFunctionality extends TestBase {
         addUserPage.addUserWithValidData(TestDataShare.USERNAME, TestConfig.userRole, TestConfig.employeeName,
                 TestConfig.status, TestDataShare.USER_PASSWORD, TestDataShare.USER_PASSWORD);
         Assert.assertTrue(addUserPage.isAddUserSuccess(), "add user không thành công");
+        TestDataShare.markCreated("user");
         Assert.assertEquals(userManagePage.searchByUsernameAndCount(TestDataShare.USERNAME), 1,
                 "Sau khi tạo phải tìm thấy đúng một user");
         componentLocator.takeScreenshotTable(driver, "Add user success");

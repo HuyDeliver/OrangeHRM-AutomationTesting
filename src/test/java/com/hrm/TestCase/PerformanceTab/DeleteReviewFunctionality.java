@@ -16,10 +16,11 @@ import io.qameta.allure.Feature;
 public class DeleteReviewFunctionality extends TestBase {
     @Epic("Performance Tab")
     @Feature("Manage Review")
-    @Test(description = "OHR40: Delete review", dependsOnGroups = "performance-add")
+    @Test(description = "OHR40: Delete review")
     public void deleteReview() {
         String date = TestConfig.startDate + " - " + TestConfig.endDate;
         TestUtil.performanceUtil();
+        TestUtil.ensureReview();
         ManageReviewPage manageReviewPage = new ManageReviewPage(driver);
         manageReviewPage.clickManageReview("Manage Reviews", "Manage Reviews");
         Assert.assertTrue(manageReviewPage.isEmployeeReviewsVisible("Employee review"), "Không vào được trang");

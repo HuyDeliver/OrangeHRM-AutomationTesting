@@ -16,9 +16,10 @@ import io.qameta.allure.Feature;
 public class DeleteJobTitlesFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý Job")
-    @Test(priority = 3, description = "OHR11: Delete Job", dependsOnGroups = { "job-test" })
+    @Test(priority = 3, description = "OHR11: Delete Job")
     public void deleteJob() {
         TestUtil.jobUtil();
+        TestUtil.ensureJobTitle();
         JobTitlePage jobTitlePage = new JobTitlePage(driver);
         Assert.assertTrue(jobTitlePage.isJobtitleVisible(), "Không vào được job title");
 

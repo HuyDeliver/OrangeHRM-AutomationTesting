@@ -19,7 +19,7 @@ public class AddDependentFunctionality extends TestBase {
 
         @Epic("MyInfo")
         @Feature("Dependent")
-        @Test(groups = "myinfo-dependent", description = "OHR36: Add Dependent")
+        @Test(description = "OHR36: Add Dependent")
         public void addDependent() {
                 TestUtil.myInfoUtil();
                 PersonalDetailPage personalDetailPage = new PersonalDetailPage(driver);
@@ -35,6 +35,7 @@ public class AddDependentFunctionality extends TestBase {
                 DependentPage.clicksave();
                 Assert.assertTrue(DependentPage.isCallToActionSuccess("Add Dependent"),
                                 "Add không thành công");
+                TestDataShare.markCreated("dependent");
                 Assert.assertTrue(DependentPage.hasDependent(TestDataShare.EMERGENCY_NAME), "Không tìm lại được record vừa thêm");
                 componentLocator.takeScreenshotTable(driver, "Add dependent");
                 Log.info("Add Dependent success");

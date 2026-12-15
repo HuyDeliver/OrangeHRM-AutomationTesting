@@ -19,10 +19,11 @@ import io.qameta.allure.Feature;
 public class EditUserFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý User")
-    @Test(priority = 2, description = "OHR7: edit user with new pass", dependsOnGroups = { "add-user" })
+    @Test(priority = 2, description = "OHR7: edit user with new pass")
     public void editUserWithNewPass() {
         Log.info("Bắt đầu test edit user");
         TestUtil.userUtil();
+        TestUtil.ensureUser();
 
         UserManagePage userManagePage = new UserManagePage(driver);
         Assert.assertTrue(userManagePage.isUsserMangeTitleVisible(), "Không vào được trang Admin");

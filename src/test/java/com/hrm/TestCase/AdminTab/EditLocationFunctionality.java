@@ -17,9 +17,10 @@ import io.qameta.allure.Feature;
 public class EditLocationFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý location")
-    @Test(priority = 2, description = "OHR14: Edit Location", dependsOnGroups = { "Location-test" })
+    @Test(priority = 2, description = "OHR14: Edit Location")
     public void editCityinLocation() {
         TestUtil.organizeUtil();
+        TestUtil.ensureLocation();
         LocationPage locationPage = new LocationPage(driver);
         Assert.assertTrue(locationPage.isTitleLocationVisible(), "Không vào được trang Location");
 

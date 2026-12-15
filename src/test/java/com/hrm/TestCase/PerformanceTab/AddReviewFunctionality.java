@@ -8,6 +8,7 @@ import com.hrm.Base.TestUtil;
 import com.hrm.Pages.PerformancePage.AddReviewPage;
 import com.hrm.Pages.PerformancePage.ManageReviewPage;
 import com.hrm.Util.TestConfig;
+import com.hrm.Util.TestDataShare;
 import com.hrm.Util.componentLocator;
 
 import io.qameta.allure.Epic;
@@ -16,7 +17,7 @@ import io.qameta.allure.Feature;
 public class AddReviewFunctionality extends TestBase {
     @Epic("Performance Tab")
     @Feature("Manage Review")
-    @Test(description = "OHR38: Add new review", groups = "performance-add")
+    @Test(description = "OHR38: Add new review")
     public void addReview() {
         TestUtil.performanceUtil();
         ManageReviewPage manageReviewPage = new ManageReviewPage(driver);
@@ -33,6 +34,7 @@ public class AddReviewFunctionality extends TestBase {
                 TestConfig.endDate, TestConfig.dueDate);
         addReviewPage.clickActivate();
         Assert.assertTrue(addReviewPage.isAddReviewSuccess("Activate"), "Add không thành công");
+        TestDataShare.markCreated("review");
         componentLocator.takeScreenshotTable(driver, "Add review success");
     }
 }

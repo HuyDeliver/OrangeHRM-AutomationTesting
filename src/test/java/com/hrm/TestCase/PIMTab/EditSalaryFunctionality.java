@@ -18,12 +18,14 @@ import io.qameta.allure.Feature;
 public class EditSalaryFunctionality extends TestBase {
         @Epic("PIM tab")
         @Feature("Quản lý employee")
-        @Test(priority = 1, description = "OHR21: Edit salary of employee", dependsOnGroups = "pim-employee")
+        @Test(priority = 1, description = "OHR21: Edit salary of employee")
         public void editEmployeeSalary() {
                 TestUtil.employeeUtil();
+                TestUtil.ensureEmployee();
                 EmployeeListPage employeeListPage = new EmployeeListPage(driver);
                 Assert.assertTrue(employeeListPage.isEmployeeListVisible(), "Không vào được trang employeeList");
-                Assert.assertEquals(employeeListPage.searchByEmployeeIdAndCount(TestDataShare.IDEMPLOYEE), 1, "Không tìm được employee của lượt chạy");
+                Assert.assertEquals(employeeListPage.searchByEmployeeIdAndCount(TestDataShare.IDEMPLOYEE), 1,
+                                "Không tìm được employee của lượt chạy");
                 EditEmployeePage editEmployeePage = employeeListPage.goToeEditEmployeePage(TestDataShare.IDEMPLOYEE);
                 Assert.assertTrue(editEmployeePage.isPersonalDetailVisible("Personal Details"),
                                 "Không vào được trang edit employee");

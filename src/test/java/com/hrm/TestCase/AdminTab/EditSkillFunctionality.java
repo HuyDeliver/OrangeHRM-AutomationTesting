@@ -17,9 +17,10 @@ import io.qameta.allure.Feature;
 public class EditSkillFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý qualification")
-    @Test(priority = 2, description = "OHR17: Edit Skill", dependsOnGroups = { "add-skill" })
+    @Test(priority = 2, description = "OHR17: Edit Skill")
     public void editSkillSuccess() {
         TestUtil.qualificationUtil();
+        TestUtil.ensureSkill();
         SkillPage skillPage = new SkillPage(driver);
         Assert.assertTrue(skillPage.isSkillTitleVisible(), "Không vào được trang Skill");
         EditSkillPage editSkillPage = skillPage.goToEditSkillPage(TestDataShare.SKILL);

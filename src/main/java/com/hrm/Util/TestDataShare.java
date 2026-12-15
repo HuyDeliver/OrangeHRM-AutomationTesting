@@ -1,9 +1,20 @@
 package com.hrm.Util;
 
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class TestDataShare {
     private static final String RUN_ID = UUID.randomUUID().toString().substring(0, 8);
+    private static final Set<String> CREATED_FIXTURES = ConcurrentHashMap.newKeySet();
+
+    public static void markCreated(String key) {
+        CREATED_FIXTURES.add(key);
+    }
+
+    public static boolean isCreated(String key) {
+        return CREATED_FIXTURES.contains(key);
+    }
 
     public static final String USERNAME = "HuyDeliver_" + RUN_ID;
     // Mật khẩu riêng cho user tạm của lượt chạy; không ghi giá trị vào log.

@@ -19,7 +19,7 @@ import io.qameta.allure.Feature;
 @Feature("Quản lý Job")
 public class AddJobTitlesFunctionality extends TestBase {
 
-    @Test(description = "OHR9: Add new job title", groups = { "job-test" })
+    @Test(description = "OHR9: Add new job title")
     public void addJobTitleSuccess() {
         TestUtil.jobUtil();
 
@@ -32,6 +32,7 @@ public class AddJobTitlesFunctionality extends TestBase {
                 TestConfig.jobNote);
 
         Assert.assertTrue(addJobTitlePage.isAddTitleJobSuccess(), "Add không thành công");
+        TestDataShare.markCreated("job");
         Assert.assertEquals(jobTitlePage.countJobTitles(TestDataShare.JOB_TITLE), 1, "Không thấy Job Title vừa tạo");
         componentLocator.takeScreenshotTable(driver, "Add job title success");
         Log.info("Add job title thành công");

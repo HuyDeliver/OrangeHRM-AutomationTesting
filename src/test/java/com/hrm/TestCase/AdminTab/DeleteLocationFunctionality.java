@@ -16,9 +16,10 @@ import io.qameta.allure.Feature;
 public class DeleteLocationFunctionality extends TestBase {
     @Epic("Module AdminTab")
     @Feature("Quản lý location")
-    @Test(priority = 3, description = "OHR13: Delete a location", dependsOnGroups = { "Location-test" })
+    @Test(priority = 3, description = "OHR13: Delete a location")
     public void deleteLocationSuccess() {
         TestUtil.organizeUtil();
+        TestUtil.ensureLocation();
         LocationPage locationPage = new LocationPage(driver);
         Assert.assertTrue(locationPage.isTitleLocationVisible(), "Không vào được trang Location");
         locationPage.deleteLocation(TestDataShare.LOCATION);

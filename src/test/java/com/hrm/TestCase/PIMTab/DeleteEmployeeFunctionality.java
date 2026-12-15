@@ -16,9 +16,10 @@ import io.qameta.allure.Feature;
 public class DeleteEmployeeFunctionality extends TestBase {
     @Epic("PIM tab")
     @Feature("Quản lý employee")
-    @Test(priority = 3, description = "OHR24: Delete employee", dependsOnGroups = "pim-employee")
+    @Test(priority = 3, description = "OHR24: Delete employee")
     public void deleteEmployee() {
         TestUtil.employeeUtil();
+        TestUtil.ensureEmployee();
         EmployeeListPage employeeListPage = new EmployeeListPage(driver);
         Assert.assertTrue(employeeListPage.isEmployeeListVisible(), "Không vào được trang employeeList");
         Assert.assertEquals(employeeListPage.searchByEmployeeIdAndCount(TestDataShare.IDEMPLOYEE), 1, "Không tìm được employee cần xóa");

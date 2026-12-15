@@ -19,10 +19,11 @@ public class WriteReviewFunctionality extends TestBase {
 
     @Epic("Performance Tab")
     @Feature("Manage Review")
-    @Test(description = "OHR39: write review ", groups = "performance-write", dependsOnGroups = "performance-add")
+    @Test(description = "OHR39: write review ")
     public void writeReview() {
         String name = TestConfig.shortenName(TestConfig.surbordinate);
         TestUtil.performanceUtil();
+        TestUtil.ensureReview();
         manageReviewPage = new ManageReviewPage(driver);
         manageReviewPage.clickManageReview("Manage Reviews", "Manage Reviews");
         Assert.assertTrue(manageReviewPage.isEmployeeReviewsVisible("Employee Reviews"), "Không vào được trang");

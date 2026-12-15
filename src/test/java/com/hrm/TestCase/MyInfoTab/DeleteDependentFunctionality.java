@@ -17,9 +17,10 @@ import io.qameta.allure.Feature;
 public class DeleteDependentFunctionality extends TestBase {
         @Epic("MyInfo")
         @Feature("Dependent")
-        @Test(priority = 1, dependsOnGroups = "myinfo-dependent", description = "OHR37: Delete Dependent")
+        @Test(priority = 1, description = "OHR37: Delete Dependent")
         public void deleteDependent() {
                 TestUtil.myInfoUtil();
+                TestUtil.ensureDependent();
                 PersonalDetailPage personalDetailPage = new PersonalDetailPage(driver);
                 Assert.assertTrue(personalDetailPage.isPersonalDetailVisible("Personal Details"), "Không vào đc trang");
                 DependentPage DependentPage = personalDetailPage

@@ -19,7 +19,7 @@ public class AddLocationFunctionality extends TestBase {
 
     @Epic("Module AdminTab")
     @Feature("Quản lý location")
-    @Test(description = "OHR12: Add Location with valid data", groups = { "Location-test" })
+    @Test(description = "OHR12: Add Location with valid data")
     public void addLocationSuccess() {
         TestUtil.organizeUtil();
         LocationPage locationPage = new LocationPage(driver);
@@ -31,6 +31,7 @@ public class AddLocationFunctionality extends TestBase {
                 TestConfig.cityName, TestConfig.locationNote);
         addLocationPage.saveLocation();
         Assert.assertTrue(addLocationPage.isAddLocationSucess(), "Add Location không thành công");
+        TestDataShare.markCreated("location");
         Assert.assertEquals(locationPage.countLocations(TestDataShare.LOCATION), 1, "Không thấy Location vừa tạo");
         componentLocator.takeScreenshotTable(driver, "Add location success");
         Log.info("Add location thành công");

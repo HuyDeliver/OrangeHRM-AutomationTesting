@@ -17,9 +17,10 @@ import io.qameta.allure.Feature;
 public class DeleteEmergencyContactFunctionality extends TestBase {
     @Epic("MyInfo")
     @Feature("Emergency Contact")
-    @Test(priority = 1, dependsOnGroups = "myinfo-contact", description = "OHR35: Delete Emergency")
+    @Test(priority = 1, description = "OHR35: Delete Emergency")
     public void deleteEmergencyContact() {
         TestUtil.myInfoUtil();
+        TestUtil.ensureEmergencyContact();
         PersonalDetailPage personalDetailPage = new PersonalDetailPage(driver);
         Assert.assertTrue(personalDetailPage.isPersonalDetailVisible("Personal Details"), "Không vào đc trang");
         EmergencyContactPage emergencyContactPage = personalDetailPage
