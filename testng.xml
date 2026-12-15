@@ -116,6 +116,7 @@
     <test name="PIMAPI" preserve-order="true">
         <classes>
             <class name="com.hrm.TestCase.TestAPI.PIMAPI.PIMAPITest" />
+            <class name="com.hrm.TestCase.TestAPI.PIMAPI.APIGetEmployeeListTest" />
             <class name="com.hrm.TestCase.TestAPI.PIMAPI.APICreateEmployeeTest" />
             <class name="com.hrm.TestCase.TestAPI.PIMAPI.APIUpdateEmployeeTest" />
             <class name="com.hrm.TestCase.TestAPI.PIMAPI.APIDeleteEmployeeTest" />
@@ -136,6 +137,7 @@
         <classes>
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateRequiredFieldTest" />
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateValidationTest" />
+            <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateBoundaryTest" />
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APICandidateCRUDTest" />
             <class name="com.hrm.TestCase.TestAPI.RecruitmentAPI.APIVacancyCRUDTest" />
         </classes>
