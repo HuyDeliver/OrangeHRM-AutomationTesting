@@ -258,9 +258,21 @@ public class componentLocator {
 
     public static void clickSideBarMyInfo(WebDriver driver, String tab) {
         Log.info("Click vào tab " + tab);
-        WebElement Tab = driver
-                .findElement(By.xpath("//div[@class='orangehrm-tabs']/child::div[contains(.,'" + tab + "')]"));
-        waitUtils.waitElementClick(driver, Tab);
+        By tabLink = By.xpath("//div[@class='orangehrm-tabs']//a[normalize-space()='" + tab + "']");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        for (int attempt = 0; attempt < 2; attempt++) {
+            WebElement link = wait.until(ExpectedConditions.elementToBeClickable(tabLink));
+            waitUtils.waitElementClick(driver, link);
+            try {
+                new WebDriverWait(driver, Duration.ofSeconds(5)).until(d -> {
+                    String cls = d.findElement(tabLink).getAttribute("class");
+                    return cls != null && cls.contains("--active");
+                });
+                return;
+            } catch (Exception ignored) {
+                Log.info("Tab " + tab + " chưa active, thử click lại...");
+            }
+        }
     }
 
     public static void clickButtonAdd(WebDriver driver) {

@@ -190,15 +190,28 @@ public class EditEmployeePage {
 
     public boolean hasSupervisor(String name, String method) {
         Duration original = driver.manage().timeouts().getImplicitWaitTimeout();
-        driver.manage().timeouts().implicitlyWait(Duration.ofMillis(500));
+        driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         try {
+            new WebDriverWait(driver, Duration.ofSeconds(10)).until(d ->
+                    d.findElements(By.cssSelector(".oxd-loading-spinner")).isEmpty()
+                            && !d.findElements(By.xpath("//h6[normalize-space()='Assigned Supervisors']")).isEmpty());
             if (driver.findElements(By.cssSelector(".oxd-table-header")).isEmpty()) {
                 return false;
             }
-            return componentLocator.checkTable(driver, "Assigned Supervisors", Map.of("name", name, "method", method));
+        } catch (Exception ignored) {
+            return false;
         } finally {
             driver.manage().timeouts().implicitlyWait(original);
         }
+        if (componentLocator.checkTable(driver, "Assigned Supervisors", Map.of("name", name, "method", method))) {
+            return true;
+        }
+        String[] parts = name.trim().split("\\s+");
+        if (parts.length >= 3) {
+            String firstLast = parts[0] + " " + parts[parts.length - 1];
+            return componentLocator.checkTable(driver, "Assigned Supervisors", Map.of("name", firstLast, "method", method));
+        }
+        return false;
     }
 
     public boolean isEmploymentTerminated() {

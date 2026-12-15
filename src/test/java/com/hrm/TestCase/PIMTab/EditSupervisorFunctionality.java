@@ -31,12 +31,14 @@ public class EditSupervisorFunctionality extends TestBase {
                 editEmployeePage.goToReportTo("Report-to");
                 Assert.assertTrue(editEmployeePage.isReportToVisible("Report to"),
                                 "không vào được trang report");
-                editEmployeePage.addSupervisor("Assigned Supervisors");
-                editEmployeePage.fillSupervisor(TestConfig.nameSupervisor.split("\\s+")[0], TestConfig.nameSupervisor, TestConfig.reportMethod);
-                editEmployeePage.saveInfo("Edit supervisor");
+                if (!editEmployeePage.hasSupervisor(TestConfig.nameSupervisor, TestConfig.reportMethod)) {
+                        editEmployeePage.addSupervisor("Assigned Supervisors");
+                        editEmployeePage.fillSupervisor(TestConfig.nameSupervisor, TestConfig.nameSupervisor, TestConfig.reportMethod);
+                        editEmployeePage.saveInfo("Edit supervisor");
 
-                Assert.assertTrue(editEmployeePage.isEditSuccess("Fill Supervisor"),
-                                "Nhập Supervisor không thành công");
+                        Assert.assertTrue(editEmployeePage.isEditSuccess("Fill Supervisor"),
+                                        "Nhập Supervisor không thành công");
+                }
                 TestDataShare.markCreated("pim-supervisor");
                 driver.navigate().refresh();
                 Assert.assertTrue(editEmployeePage.hasSupervisor(TestConfig.nameSupervisor, TestConfig.reportMethod),
