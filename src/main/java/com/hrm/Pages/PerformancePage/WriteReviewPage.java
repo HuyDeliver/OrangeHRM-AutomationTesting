@@ -48,8 +48,14 @@ public class WriteReviewPage {
                         throw new IllegalArgumentException(
                                         "Rating must be between " + minRate + " and " + maxRate);
                 }
+                ((org.openqa.selenium.JavascriptExecutor) driver)
+                                .executeScript("arguments[0].scrollIntoView({block:'center'});", ratingInput);
+                wait.until(ExpectedConditions.elementToBeClickable(ratingInput));
                 ratingInput.sendKeys(String.valueOf(rating));
                 Log.info("Nhập comment cho " + kpiName + ": " + comment);
+                ((org.openqa.selenium.JavascriptExecutor) driver)
+                                .executeScript("arguments[0].scrollIntoView({block:'center'});", commentInput);
+                wait.until(ExpectedConditions.elementToBeClickable(commentInput));
                 commentInput.sendKeys(comment);
         }
 

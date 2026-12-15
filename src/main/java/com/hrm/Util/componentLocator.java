@@ -258,7 +258,7 @@ public class componentLocator {
 
     public static void clickSideBarMyInfo(WebDriver driver, String tab) {
         Log.info("Click vào tab " + tab);
-        By tabLink = By.xpath("//div[@class='orangehrm-tabs']//a[normalize-space()='" + tab + "']");
+        By tabLink = By.xpath("//div[@class='orangehrm-tabs']//a[contains(normalize-space(),'" + tab + "')]");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         for (int attempt = 0; attempt < 2; attempt++) {
             WebElement link = wait.until(ExpectedConditions.elementToBeClickable(tabLink));
