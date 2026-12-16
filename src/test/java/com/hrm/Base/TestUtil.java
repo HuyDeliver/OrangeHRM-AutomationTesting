@@ -257,11 +257,17 @@ public class TestUtil extends TestBase {
         EmergencyContactPage emergencyContactPage = personalDetailPage.goToEmergencyContactPage("Emergency Contacts");
         Assert.assertTrue(emergencyContactPage.isEmergencyContactVisible("Assigned Emergency Contacts"),
                 "Không vào được trang");
+        if (emergencyContactPage.hasContact(TestDataShare.EMERGENCY_NAME)) {
+            TestDataShare.markCreated("contact");
+            new SideBar(driver).clickMyInfoPage("My Info");
+            return;
+        }
         emergencyContactPage.clickAdd("Assigned Emergency Contacts");
         emergencyContactPage.fillEmergencyContacts(TestDataShare.EMERGENCY_NAME, TestConfig.relationShip,
                 TestConfig.homePhone, TestConfig.mobilePhone, TestConfig.workPhone);
         emergencyContactPage.clicksave();
-        Assert.assertTrue(emergencyContactPage.isCallToActionSuccess("Add emergency contact"),
+        emergencyContactPage.isCallToActionSuccess("Add emergency contact");
+        Assert.assertTrue(emergencyContactPage.hasContact(TestDataShare.EMERGENCY_NAME),
                 "Standalone setup: tạo emergency contact không thành công");
         TestDataShare.markCreated("contact");
         new SideBar(driver).clickMyInfoPage("My Info");

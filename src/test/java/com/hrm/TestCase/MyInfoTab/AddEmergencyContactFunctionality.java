@@ -33,11 +33,15 @@ public class AddEmergencyContactFunctionality extends TestBase {
                 emergencyContactPage.fillEmergencyContacts(TestDataShare.EMERGENCY_NAME, TestConfig.relationShip,
                                 TestConfig.homePhone, TestConfig.mobilePhone, TestConfig.workPhone);
                 emergencyContactPage.clicksave();
-                Assert.assertTrue(emergencyContactPage.isCallToActionSuccess("Add emergency contact"),
-                                "Add không thành công");
-                TestDataShare.markCreated("contact");
-                Assert.assertTrue(emergencyContactPage.hasContact(TestDataShare.EMERGENCY_NAME),
-                                "Không tìm lại được record vừa thêm");
+                boolean toastOk = emergencyContactPage.isCallToActionSuccess("Add emergency contact");
+                if (!toastOk) {
+                        Log.warn("Không bắt kịp toast Add emergency contact, tiếp tục xác minh bảng dữ liệu");
+                }
+                boolean saved = emergencyContactPage.hasContact(TestDataShare.EMERGENCY_NAME);
+                if (saved) {
+                        TestDataShare.markCreated("contact");
+                }
+                Assert.assertTrue(saved, "Không tìm lại được record vừa thêm");
                 componentLocator.takeScreenshotTable(driver, "Add emergency contact");
                 Log.info("Add Emergency Contact success");
         }

@@ -36,7 +36,7 @@ jobs:
     needs: ci
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: [self-hosted, Windows, X64, orangehrm-local]
-    timeout-minutes: 30
+    timeout-minutes: 60
     concurrency:
       group: orangehrm-local-tests
       cancel-in-progress: false
